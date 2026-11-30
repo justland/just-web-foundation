@@ -1,0 +1,3 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{d as t,f as n,g as r,h as i,k as a}from"./iframe-Cf8N_TJY.js";function o(e){let n={h1:`h1`,p:`p`,...r(),...e.components};return(0,c.jsxs)(c.Fragment,{children:[(0,c.jsx)(t,{title:`Overview`}),`
+`,(0,c.jsx)(n.h1,{id:`just-webcss`,children:`@just-web/css`}),`
+`,(0,c.jsx)(n.p,{children:`@just-web/css is a collection of CSS classes that are used to style the web.`})]})}function s(e={}){let{wrapper:t}={...r(),...e.components};return t?(0,c.jsx)(t,{...e,children:(0,c.jsx)(o,{...e})}):o(e)}var c;function l(){return(l=e((()=>{c=a(),i(),n()})))()}l();export{s as default};
