@@ -266,8 +266,8 @@ importers:
         specifier: ^3.2.3
         version: 3.2.4
       type-plus:
-        specifier: 8.0.1
-        version: 8.0.1(typescript@5.9.3)
+        specifier: 8.0.2
+        version: 8.0.2(typescript@5.9.3)
     devDependencies:
       '@repobuddy/storybook':
         specifier: ^2.33.4
@@ -357,8 +357,8 @@ importers:
         specifier: ^3.2.3
         version: 3.2.4
       type-plus:
-        specifier: 8.0.1
-        version: 8.0.1(typescript@5.9.3)
+        specifier: 8.0.2
+        version: 8.0.2(typescript@5.9.3)
     devDependencies:
       '@repobuddy/storybook':
         specifier: ^2.33.4

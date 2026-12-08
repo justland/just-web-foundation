@@ -48,7 +48,7 @@
 	},
 	"dependencies": {
 		"csstype": "^3.2.3",
-		"type-plus": "8.0.1"
+		"type-plus": "8.0.2"
 	},
 	"devDependencies": {
 		"@repobuddy/storybook": "^2.33.4",
