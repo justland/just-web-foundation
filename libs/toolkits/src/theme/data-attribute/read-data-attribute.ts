@@ -20,7 +20,8 @@ export function readDataAttribute<Themes extends ThemeMap>(
 		| { element?: Element | null | undefined; parse?: ParseStoredTheme<Themes> | undefined }
 		| undefined
 ): ThemeEntry<Themes> | undefined {
-	const element = options?.element ?? document?.documentElement
+	const element =
+		options?.element ?? (typeof document !== 'undefined' ? document.documentElement : undefined)
 	if (!element) return undefined
 	const parse =
 		options?.parse ?? ((t, v) => parseDataAttribute(t, v, { separator: SEPARATOR_SPACE }))

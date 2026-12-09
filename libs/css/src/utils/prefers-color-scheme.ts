@@ -10,7 +10,8 @@ import { ctx } from '../globals.ctx.ts'
  * `color-scheme` of the `<iframe>` element. For the scheme an element renders in, use `observeColorScheme()` from `@just-web/toolkits`.
  *
  * @param themes - An object mapping theme names to handler functions that are called when that theme is activated
- * @returns A cleanup function that removes all event listeners
+ * @returns A cleanup function that removes all event listeners.
+ *   Returns a no-op function when `matchMedia` is unavailable (e.g. SSR).
  *
  * @example
  * ```ts
@@ -29,6 +30,7 @@ export function observePrefersColorScheme<T extends string>(
 ) {
 	const removers = mapKey(themes, (t) => {
 		const m = ctx.matchMedia(`(prefers-color-scheme: ${t as string})`)
+		if (!m) return () => {}
 		const listener = (event: MediaQueryListEvent) => {
 			if (event.matches) {
 				themes[t]?.(t)
@@ -55,7 +57,8 @@ export function observePrefersColorScheme<T extends string>(
  * `color-scheme` of the `<iframe>` element. For the scheme an element renders in, use `getColorScheme()` from `@just-web/toolkits`.
  *
  * @param themes - A list of theme names to check against the system preference
- * @returns The first matching theme from the provided list, or null if none match
+ * @returns The first matching theme from the provided list, or null if none match.
+ *   Returns null when `matchMedia` is unavailable (e.g. SSR).
  *
  * @example
  * ```ts
@@ -65,5 +68,5 @@ export function observePrefersColorScheme<T extends string>(
  * ```
  */
 export function getPrefersColorTheme<T extends string>(...themes: T[]) {
-	return themes.find((theme) => ctx.matchMedia(`(prefers-color-scheme: ${theme})`).matches) ?? null
+	return themes.find((theme) => ctx.matchMedia(`(prefers-color-scheme: ${theme})`)?.matches) ?? null
 }

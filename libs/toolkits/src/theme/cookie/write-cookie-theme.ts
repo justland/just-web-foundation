@@ -18,6 +18,8 @@ export interface WriteCookieThemeOptions<_Themes extends ThemeMap = ThemeMap> {
  * @param themes - Record mapping theme keys to values (used for type validation)
  * @param entry - Theme entry to write, or null/undefined to remove
  * @param options - Cookie options
+ *
+ * Does nothing when `document` is unavailable (e.g. SSR).
  */
 export function writeCookieTheme<Themes extends ThemeMap>(
 	_themes: Themes,

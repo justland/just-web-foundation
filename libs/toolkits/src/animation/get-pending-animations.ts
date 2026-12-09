@@ -11,6 +11,7 @@ import type { WaitForAnimationsOptions } from './animation.types.ts'
  * @param options - `subtree` (default `true`) includes descendants and pseudo-elements.
  *   `filter` skips animations the caller does not care about.
  * @returns The pending `Animation` objects.
+ *   Returns an empty array when `document` is unavailable (e.g. SSR).
  *
  * @example
  * ```ts

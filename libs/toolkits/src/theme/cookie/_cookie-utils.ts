@@ -20,6 +20,7 @@ export function setCookie(
 		secure?: boolean | undefined
 	}
 ) {
+	if (typeof document === 'undefined') return
 	const parts = [`${name}=${encodeURIComponent(value)}`]
 	parts.push(`path=${options.path ?? '/'}`)
 	if (options.maxAge !== undefined) parts.push(`max-age=${options.maxAge}`)
@@ -30,6 +31,7 @@ export function setCookie(
 }
 
 export function deleteCookie(name: string, path = '/') {
+	if (typeof document === 'undefined') return
 	// biome-ignore lint/suspicious/noDocumentCookie: Cookie Store API has limited support; document.cookie is standard for theme persistence
 	document.cookie = `${name}=; path=${path}; max-age=0`
 }

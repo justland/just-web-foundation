@@ -22,7 +22,8 @@ import type { ThemeStore } from '../theme-store.types.ts'
  * @param options.element - Element to operate on (accepts null e.g. from refs). Defaults to document.documentElement.
  * @param options.parse - Custom parser (default: parseDataAttribute with space separator)
  * @param options.stringify - Custom serializer (default: stringifyDataAttribute with space separator)
- * @returns ThemeStore
+ * @returns ThemeStore. `read` returns undefined, `write` does nothing, and `subscribe` returns a no-op
+ *   when element is not available (e.g. SSR).
  *
  * @example
  * ```ts
@@ -52,7 +53,8 @@ export function dataAttributeThemeStore<Themes extends ThemeMap>(
 		stringify?: StringifyStoredTheme<Themes> | undefined
 	}
 ) {
-	const element = options.element ?? document?.documentElement
+	const element =
+		options.element ?? (typeof document !== 'undefined' ? document.documentElement : undefined)
 	const {
 		attributeName,
 		parse = (t, v) => parseDataAttribute(t, v, { separator: SEPARATOR_SPACE }),

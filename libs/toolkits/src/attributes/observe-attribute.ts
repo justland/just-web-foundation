@@ -20,21 +20,17 @@ export function observeAttributes<T extends string>(
 	handlers: Record<string, (value: T | null) => void>,
 	element?: Element | null | undefined
 ): () => void {
-	/* c8 ignore start */
-	if (typeof document === 'undefined') {
-		return () => {}
-	}
-	/* c8 ignore end */
-	element = element ?? document.documentElement
+	const el = element ?? (typeof document !== 'undefined' ? document.documentElement : undefined)
+	if (!el || typeof MutationObserver === 'undefined') return () => {}
 	const observer = new MutationObserver((mutations) => {
 		for (const mutation of mutations) {
 			const attribute = mutation.attributeName
 			if (!attribute) continue
-			const value = element.getAttribute(attribute) as T | null
+			const value = el.getAttribute(attribute) as T | null
 			handlers[attribute]?.(value)
 		}
 	})
-	observer.observe(element, {
+	observer.observe(el, {
 		attributes: true,
 		attributeFilter: Object.keys(handlers)
 	})

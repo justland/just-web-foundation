@@ -27,6 +27,7 @@ const TRIGGER_EVENTS = [
  * @param options - `subtree` (default `true`) includes descendants and pseudo-elements.
  *   `filter` skips animations the caller does not care about.
  * @returns A cleanup function that stops observing.
+ *   When `document` is unavailable (e.g. SSR), calls `callback` once with `[]` and returns a no-op function.
  *
  * @example
  * ```ts

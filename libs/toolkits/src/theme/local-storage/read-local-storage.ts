@@ -15,9 +15,9 @@ export function readLocalStorage<Themes extends ThemeMap>(
 	storageKey: string,
 	options?: { parse?: ParseStoredTheme<Themes> | undefined }
 ): ThemeEntry<Themes> | undefined {
-	if (!window?.localStorage) return undefined
+	if (typeof localStorage === 'undefined' || !localStorage) return undefined
 	return readWebStorage(themes, storageKey, {
-		storage: window.localStorage,
+		storage: localStorage,
 		parse: options?.parse
 	})
 }

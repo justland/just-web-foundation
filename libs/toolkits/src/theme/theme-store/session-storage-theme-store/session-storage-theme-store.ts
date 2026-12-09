@@ -16,7 +16,7 @@ import type { ThemeStore } from '../theme-store.types.ts'
  * @param options.parse - Optional custom parser for stored string (default: parseStoredTheme)
  * @param options.stringify - Optional custom serializer (default: JSON.stringify)
  * @param options.onError - Optional callback invoked when storage write throws
- * @returns ThemeStore
+ * @returns ThemeStore. Returns a no-op store when sessionStorage is unavailable (e.g. SSR).
  *
  * @example
  * ```ts
@@ -38,7 +38,7 @@ export function sessionStorageThemeStore<Themes extends ThemeMap>(
 ) {
 	const { storageKey, parse, stringify, onError } = options
 
-	if (!window?.sessionStorage) {
+	if (typeof sessionStorage === 'undefined' || !sessionStorage) {
 		return dummyThemeStore satisfies ThemeStore<Themes>
 	}
 
@@ -67,13 +67,14 @@ export function sessionStorageThemeStore<Themes extends ThemeMap>(
 			handlers.add(handler)
 
 			const onStorage = (e: StorageEvent) => {
-				if (e.key === storageKey && e.storageArea === window.sessionStorage) notify()
+				if (e.key === storageKey && e.storageArea === sessionStorage) notify()
 			}
-			window.addEventListener('storage', onStorage)
+			const target = typeof window !== 'undefined' ? window : undefined
+			target?.addEventListener('storage', onStorage)
 
 			return () => {
 				handlers.delete(handler)
-				window.removeEventListener('storage', onStorage)
+				target?.removeEventListener('storage', onStorage)
 			}
 		}
 	} satisfies ThemeStore<Themes>

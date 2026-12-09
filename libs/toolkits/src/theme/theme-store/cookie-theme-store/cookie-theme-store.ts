@@ -31,7 +31,8 @@ export interface CookieThemeStoreOptions<Themes extends ThemeMap = ThemeMap> {
  * @param options.sameSite - Cookie sameSite attribute
  * @param options.secure - Cookie secure attribute
  * @param options.parse - Optional custom parser for stored string (default: parseStoredTheme)
- * @returns ThemeStore
+ * @returns ThemeStore. Returns a no-op store when `document` is unavailable (e.g. SSR);
+ *   use {@link getThemeFromCookie} to read the theme on the server.
  *
  * @example
  * ```ts
@@ -48,7 +49,7 @@ export function cookieThemeStore<Themes extends ThemeMap>(
 ): ObjectPlus.Required<ThemeStore<Themes>> {
 	const { cookieName, path = '/', maxAge, sameSite, secure, parse = parseStoredTheme } = options
 
-	if (document.cookie === undefined) {
+	if (typeof document === 'undefined' || document.cookie === undefined) {
 		return dummyThemeStore
 	}
 

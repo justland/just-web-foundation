@@ -15,9 +15,9 @@ export function readSessionStorage<Themes extends ThemeMap>(
 	storageKey: string,
 	options?: { parse?: ParseStoredTheme<Themes> | undefined }
 ): ThemeEntry<Themes> | undefined {
-	if (!window?.sessionStorage) return undefined
+	if (typeof sessionStorage === 'undefined' || !sessionStorage) return undefined
 	return readWebStorage(themes, storageKey, {
-		storage: window.sessionStorage,
+		storage: sessionStorage,
 		parse: options?.parse
 	})
 }

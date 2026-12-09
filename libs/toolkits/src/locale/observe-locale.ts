@@ -5,7 +5,7 @@ import { observeAttributes } from '../attributes/observe-attribute.ts'
  *
  * @param callback - Called with the new locale value whenever `lang` changes
  * @param element - The element to observe (default: `document.documentElement`)
- * @returns A cleanup function to stop observing
+ * @returns A cleanup function to stop observing. Returns a no-op function when `document` is unavailable (e.g. SSR).
  *
  * @example
  * ```ts
@@ -21,5 +21,11 @@ export function observeLocale(
 	callback: (locale: string) => void,
 	element?: Element | null | undefined
 ): () => void {
-	return observeAttributes({ lang: (v) => callback(v || navigator.language || 'en') }, element)
+	return observeAttributes(
+		{
+			lang: (v) =>
+				callback(v || (typeof navigator !== 'undefined' ? navigator.language : '') || 'en')
+		},
+		element
+	)
 }

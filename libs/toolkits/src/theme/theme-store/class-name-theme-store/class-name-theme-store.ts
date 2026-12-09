@@ -16,7 +16,7 @@ import type { ThemeStore } from '../theme-store.types.ts'
  * @param options.element - Element to operate on (accepts null e.g. from refs). Defaults to document.documentElement.
  * @param options.parse - Custom parser (default: parseClassName)
  * @param options.stringify - Custom serializer (default: stringifyClassName)
- * @returns ThemeStore
+ * @returns ThemeStore. Returns a no-op store when element is not available (e.g. SSR).
  *
  * @example
  * ```ts
@@ -35,7 +35,8 @@ export function classNameThemeStore<Themes extends ThemeMap>(
 		stringify?: StringifyStoredTheme<Themes> | undefined
 	}
 ): ObjectPlus.Required<ThemeStore<Themes>> {
-	const element = options?.element ?? document?.documentElement
+	const element =
+		options?.element ?? (typeof document !== 'undefined' ? document.documentElement : undefined)
 
 	if (!element) return dummyThemeStore
 

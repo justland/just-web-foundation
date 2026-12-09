@@ -15,7 +15,8 @@ export function getCSSPropValues<Props extends Array<`--${string}`>>(
  * Retrieves CSS custom property values from `document.body`.
  *
  * @param props - CSS custom property names to retrieve, must be in the format `--property-name`
- * @returns Array of property values corresponding to the requested custom properties
+ * @returns Array of property values corresponding to the requested custom properties.
+ *   Returns an empty string for each property when `document` is unavailable (e.g. SSR).
  */
 export function getCSSPropValues<Props extends Array<`--${string}`>>(
 	...props: Props
@@ -25,8 +26,11 @@ export function getCSSPropValues<Props extends Array<`--${string}`>>(
 	...props: Props
 ) {
 	if (typeof element === 'string') {
-		return getCSSPropValues(globalThis.document.body, element as `--${string}`, ...props)
+		const all = [element, ...props]
+		if (typeof document === 'undefined' || !document.body) return all.map(() => '') as any
+		return getCSSPropValues(document.body, element as `--${string}`, ...props)
 	}
-	const style = globalThis.getComputedStyle(element as HTMLElement)
+	if (typeof getComputedStyle === 'undefined') return props.map(() => '') as any
+	const style = getComputedStyle(element as HTMLElement)
 	return props.map((v) => style.getPropertyValue(v)) as any
 }

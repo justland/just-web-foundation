@@ -11,6 +11,7 @@ import { stringifyDataAttribute } from './stringify-data-attribute.ts'
  * @param attributeName - Data attribute name (e.g. `data-theme`)
  * @param entry - Theme entry to write, or null/undefined to remove the theme
  * @param options.element - Element to write to (accepts null e.g. from refs). Defaults to document.documentElement.
+ *   Does nothing when element is not available (e.g. SSR).
  * @param options.stringify - Custom serializer (default: stringifyDataAttribute with space separator)
  */
 export function writeDataAttribute<Themes extends ThemeMap>(
@@ -21,7 +22,8 @@ export function writeDataAttribute<Themes extends ThemeMap>(
 		| { element?: Element | null | undefined; stringify?: StringifyStoredTheme<Themes> | undefined }
 		| undefined
 ): void {
-	const element = options?.element ?? document?.documentElement
+	const element =
+		options?.element ?? (typeof document !== 'undefined' ? document.documentElement : undefined)
 	if (!element) return
 	const stringify =
 		options?.stringify ??

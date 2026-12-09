@@ -19,7 +19,8 @@ export function subscribeClassName<Themes extends ThemeMap>(
 		| { element?: Element | null | undefined; parse?: ParseStoredTheme<Themes> | undefined }
 		| undefined
 ): () => void {
-	const element = options?.element ?? document?.documentElement
+	const element =
+		options?.element ?? (typeof document !== 'undefined' ? document.documentElement : undefined)
 	if (!element) return () => {}
 	const parse = options?.parse ?? parseClassName
 	let lastEmitted: keyof Themes | undefined | null = null
