@@ -7,15 +7,17 @@
  * @param feature - The media feature name, e.g. `'prefers-contrast'`
  * @param values - The valid values of the feature
  * @param handler - A function that is called when the preference changes
- * @returns A cleanup function that removes all event listeners
+ * @returns A cleanup function that removes all event listeners.
+ *   Returns a no-op function when `matchMedia` is unavailable (e.g. SSR).
  */
 export function observeMediaFeatureValue<V extends string>(
 	feature: string,
 	values: readonly V[],
 	handler: (value: V) => void
 ) {
+	if (typeof matchMedia === 'undefined') return () => {}
 	const cleanups = values.map((value) => {
-		const m = globalThis.matchMedia(`(${feature}: ${value})`)
+		const m = matchMedia(`(${feature}: ${value})`)
 		const listener = (event: MediaQueryListEvent) => {
 			if (event.matches) handler(value)
 		}

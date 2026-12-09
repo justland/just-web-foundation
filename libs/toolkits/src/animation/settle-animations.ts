@@ -18,6 +18,7 @@ import type { WaitForAnimationsOptions } from './animation.types.ts'
  * @param target - Element or Document to operate on. Defaults to `document`.
  * @param options - `subtree` (default `true`) includes descendants and pseudo-elements.
  * @returns A cleanup function.
+ *   Returns a no-op function when `document` is unavailable (e.g. SSR).
  *
  * @example
  * ```ts

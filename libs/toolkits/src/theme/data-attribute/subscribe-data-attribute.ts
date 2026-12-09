@@ -22,7 +22,8 @@ export function subscribeDataAttribute<Themes extends ThemeMap>(
 		| { element?: Element | null | undefined; parse?: ParseStoredTheme<Themes> | undefined }
 		| undefined
 ): () => void {
-	const element = options?.element ?? document?.documentElement
+	const element =
+		options?.element ?? (typeof document !== 'undefined' ? document.documentElement : undefined)
 	if (!element) return () => {}
 	const parse =
 		options?.parse ?? ((t, v) => parseDataAttribute(t, v, { separator: SEPARATOR_SPACE }))

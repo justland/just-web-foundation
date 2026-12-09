@@ -8,6 +8,7 @@ import { stringifyClassName } from './stringify-class-name.ts'
  * @param themes - Record mapping theme keys to class name(s)
  * @param entry - Theme entry to write, or null/undefined to remove the theme
  * @param options.element - Element to write to (accepts null e.g. from refs). Defaults to document.documentElement.
+ *   Does nothing when element is not available (e.g. SSR).
  * @param options.stringify - Custom serializer (default: stringifyClassName)
  */
 export function writeClassName<Themes extends ThemeMap>(
@@ -17,7 +18,8 @@ export function writeClassName<Themes extends ThemeMap>(
 		| { element?: Element | null | undefined; stringify?: StringifyStoredTheme<Themes> | undefined }
 		| undefined
 ): void {
-	const element = options?.element ?? document?.documentElement
+	const element =
+		options?.element ?? (typeof document !== 'undefined' ? document.documentElement : undefined)
 	if (!element) return
 	const stringify = options?.stringify ?? stringifyClassName
 	element.className = stringify(themes, element.className ?? undefined, entry)

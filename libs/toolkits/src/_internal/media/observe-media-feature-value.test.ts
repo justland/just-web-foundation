@@ -46,4 +46,12 @@ describe('observeMediaFeatureValue', () => {
 
 		expect(handler).not.toHaveBeenCalled()
 	})
+
+	it('returns a no-op cleanup when matchMedia is unavailable (e.g. SSR)', () => {
+		vi.stubGlobal('matchMedia', undefined)
+		const handler = vi.fn()
+		const cleanup = observeMediaFeatureValue('prefers-reduced-motion', values, handler)
+		expect(() => cleanup()).not.toThrow()
+		expect(handler).not.toHaveBeenCalled()
+	})
 })

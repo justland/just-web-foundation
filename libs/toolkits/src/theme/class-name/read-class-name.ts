@@ -16,7 +16,8 @@ export function readClassName<Themes extends ThemeMap>(
 		| { element?: Element | null | undefined; parse?: ParseStoredTheme<Themes> | undefined }
 		| undefined
 ): ThemeEntry<Themes> | undefined {
-	const element = options?.element ?? document?.documentElement
+	const element =
+		options?.element ?? (typeof document !== 'undefined' ? document.documentElement : undefined)
 	if (!element) return undefined
 	const parse = options?.parse ?? parseClassName
 	const raw = element.className ?? undefined

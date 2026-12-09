@@ -12,6 +12,8 @@ import { writeWebStorage } from '../web-storage/write-web-storage.ts'
  * @param entry - Theme entry to write, or null/undefined to remove
  * @param options.stringify - Custom serializer (default: JSON.stringify)
  * @param options.onError - Optional callback invoked when storage write throws
+ *
+ * Does nothing when localStorage is unavailable (e.g. SSR).
  */
 export function writeLocalStorage<Themes extends ThemeMap>(
 	themes: Themes,
@@ -22,9 +24,9 @@ export function writeLocalStorage<Themes extends ThemeMap>(
 		onError?: ((error: unknown) => void) | undefined
 	}
 ): void {
-	if (!window?.localStorage) return
+	if (typeof localStorage === 'undefined' || !localStorage) return
 	writeWebStorage(themes, storageKey, entry, {
-		storage: window.localStorage,
+		storage: localStorage,
 		stringify: options?.stringify,
 		onError: options?.onError
 	})

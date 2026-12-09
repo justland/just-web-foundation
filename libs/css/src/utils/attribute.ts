@@ -5,7 +5,8 @@ import { ctx } from '../globals.ctx.ts'
  *
  * @param qualifiedName - The name of the attribute to get
  * @param element - The element to get the attribute from. Defaults to `document.documentElement`
- * @returns The attribute value cast to type T, or null if the attribute doesn't exist
+ * @returns The attribute value cast to type T, or null if the attribute doesn't exist.
+ *   Returns undefined when no element is given and `document` is unavailable (e.g. SSR).
  *
  * @example
  * ```ts
@@ -29,6 +30,7 @@ export function getAttribute<T extends string>(
  * @param handlers - An object mapping attribute names to handler functions.
  * @param element - The element to observe. Defaults to `document.documentElement`.
  * @returns {MutationObserver} The observer instance, which can be used to disconnect the observer.
+ *   Returns an inert observer when no element is available or `MutationObserver` is unavailable (e.g. SSR).
  *
  * @example
  * ```ts
@@ -44,7 +46,8 @@ export function getAttribute<T extends string>(
 export function observeAttributes<T extends string>(
 	handlers: Record<string, (value: T | null) => void>,
 	element: Element | undefined = ctx.getDocumentElement()
-) {
+): MutationObserver {
+	if (!element || typeof MutationObserver === 'undefined') return inertObserver
 	const observer = new MutationObserver((mutations) => {
 		for (const mutation of mutations) {
 			const attribute = mutation.attributeName!
@@ -57,4 +60,12 @@ export function observeAttributes<T extends string>(
 		attributeFilter: Object.keys(handlers)
 	})
 	return observer
+}
+
+const inertObserver: MutationObserver = {
+	observe() {},
+	disconnect() {},
+	takeRecords() {
+		return []
+	}
 }

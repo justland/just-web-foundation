@@ -9,7 +9,8 @@ import { observeAttributes } from '../utils/attribute.ts'
  * @param options.themes - Record mapping theme keys to their class name values
  * @param options.defaultTheme - Fallback theme key if no matching class is found
  * @param options.element - Element to check classes on (defaults to document.documentElement)
- * @returns The matching theme key or defaultTheme if no match found
+ * @returns The matching theme key or defaultTheme if no match found.
+ *   Returns defaultTheme when no element is given and `document` is unavailable (e.g. SSR).
  *
  * @example
  * ```ts
@@ -38,6 +39,7 @@ export function getThemeByClassName<Themes extends Record<string, string>>(optio
 	element?: Element | undefined
 }): keyof Themes | undefined {
 	const element = options.element ?? ctx.getDocumentElement()
+	if (!element) return options.defaultTheme
 	const className = element.className
 	const theme = findKey(options.themes, (theme) => className.includes(options.themes[theme]!))
 	return theme ?? options.defaultTheme
