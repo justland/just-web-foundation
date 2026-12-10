@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { observeAttributes } from './utils/attribute.ts'
-import { getCSSPropValues } from './utils/get-css-prop-values.ts'
-import { getPrefersColorTheme, observePrefersColorScheme } from './utils/prefers-color-scheme.ts'
+import { observeAttributes } from '../utils/attribute.ts'
+import { getCSSPropValues } from '../utils/get-css-prop-values.ts'
+import { getPrefersColorTheme, observePrefersColorScheme } from '../utils/prefers-color-scheme.ts'
 
-// `document` cannot be removed in browser mode, so these cover the globals that can.
+// `document` cannot be removed in browser mode, so these cover the globals that can,
+// each missing while the DOM is present. `*.test.node.ts` covers running with no DOM at all.
 
 afterEach(() => {
 	vi.unstubAllGlobals()
