@@ -8,8 +8,10 @@ export default defineConfig({
 			exclude: buddyConfigDefaults.exclude.vitestDefault
 		},
 		projects: [
-			'./libs/css/vitest.config.ts',
-			'./libs/toolkits/vitest.config.ts',
+			'./libs/css/vitest.browser.config.ts',
+			'./libs/css/vitest.node.config.ts',
+			'./libs/toolkits/vitest.browser.config.ts',
+			'./libs/toolkits/vitest.node.config.ts',
 			'./libs/types/vitest.config.ts'
 		]
 	}

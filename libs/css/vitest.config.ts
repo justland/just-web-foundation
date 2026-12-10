@@ -1,42 +1,19 @@
-import { join } from 'node:path'
-import { browserTestPreset } from '@repobuddy/vitest/config'
-import storybookTest from '@storybook/addon-vitest/vitest-plugin'
-import tailwindcss from '@tailwindcss/vite'
-import { storybookVis } from 'storybook-addon-vis/vitest-plugin'
-import { mergeConfig } from 'vitest/config'
-import config from './vite.config.js'
+import { buddyConfigDefaults } from '@repobuddy/vitest/config'
+import { defineConfig } from 'vitest/config'
 
-export default mergeConfig(config, {
-	esbuild: { jsx: 'automatic' },
-	optimizeDeps: {
-		include: [
-			'react/jsx-dev-runtime',
-			'@repobuddy/storybook',
-			'@repobuddy/storybook/storybook-dark-mode',
-			'dedent',
-			'storybook-addon-code-editor'
-		]
-	},
-	plugins: [
-		tailwindcss(),
-		storybookTest({
-			configDir: join(import.meta.dirname, '.storybook')
-		}),
-		storybookVis(),
-		// @repobuddy/vitest 3 marks this preset `enforce: 'pre'`, so the Storybook plugin
-		// clears its `test.include` and the general tests stop running. Run it after the
-		// Storybook plugin, as 2.x did, so its globs merge with the stories.
-		{ ...browserTestPreset({ includeGeneralTests: true }), enforce: undefined }
-	],
+// Coverage is configured here, not in the projects: Vitest reads it only from the root config,
+// and merges what every project reports.
+export default defineConfig({
 	test: {
-		name: 'css',
-		setupFiles: ['./vitest.setup.ts'],
-		// Floors, not targets. Calibrated a few points under what every leg of the CI
-		// matrix reports (92.07 / 94.36 / 87.17 / 93.4, identical on ubuntu, macos and
-		// windows across both node versions) so a real regression fails `pnpm verify`
-		// while normal drift does not.
 		coverage: {
-			thresholds: { statements: 90, branches: 92, functions: 85, lines: 91 }
-		}
+			include: buddyConfigDefaults.include.source,
+			exclude: buddyConfigDefaults.exclude.test,
+			// Floors, not targets. Calibrated a few points under what every leg of the CI
+			// matrix reports (97.36 / 96.62 / 95.34 / 97.95 with the node project, identical on
+			// ubuntu, macos and windows across both node versions) so a real regression fails `pnpm verify`
+			// while normal drift does not.
+			thresholds: { statements: 95, branches: 94, functions: 93, lines: 95 }
+		},
+		projects: ['./vitest.browser.config.ts', './vitest.node.config.ts']
 	}
 })
