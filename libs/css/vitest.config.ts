@@ -9,7 +9,7 @@ export default defineConfig({
 			include: buddyConfigDefaults.include.source,
 			exclude: buddyConfigDefaults.exclude.test,
 			// Floors, not targets. Calibrated a few points under what every leg of the CI
-			// matrix reports (97.36 / 96.62 / 95.34 / 97.95 with the node project, identical on
+			// matrix reports (97.34 / 96.62 / 95.34 / 97.93 with the node project, identical on
 			// ubuntu, macos and windows across both node versions) so a real regression fails `pnpm verify`
 			// while normal drift does not.
 			thresholds: { statements: 95, branches: 94, functions: 93, lines: 95 }
