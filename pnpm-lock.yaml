@@ -215,7 +215,7 @@ importers:
         version: 2.0.3
       playwright:
         specifier: latest
-        version: 1.65.2
+        version: 1.66.0
       rimraf:
         specifier: ~6.1.0
         version: 6.1.4
@@ -301,7 +301,7 @@ importers:
         version: 4.1.12(@vitest/browser-playwright@4.1.12)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@4.1.12)
       '@vitest/browser-playwright':
         specifier: ^4.1.11
-        version: 4.1.12(@vitest/browser@4.1.12)(@vitest/coverage-v8@4.1.12)(playwright@1.65.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@4.1.12)
+        version: 4.1.12(@vitest/browser@4.1.12)(@vitest/coverage-v8@4.1.12)(playwright@1.66.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@4.1.12)
       '@vitest/coverage-v8':
         specifier: ^4.1.11
         version: 4.1.12(@vitest/browser-playwright@4.1.12)(@vitest/browser@4.1.12)(vitest@4.1.12)
@@ -324,8 +324,8 @@ importers:
         specifier: ^10.5.10
         version: 10.6.10(@types/react@19.3.3)(react@18.3.1)
       storybook-addon-code-editor:
-        specifier: ^6.2.0
-        version: 6.2.0(@types/react@19.3.3)(react@18.3.1)(storybook@10.6.10(@types/react@19.3.3)(react@18.3.1))
+        specifier: ^7.0.0
+        version: 7.0.0(@types/react@19.3.3)(react@18.3.1)(storybook@10.6.10(@types/react@19.3.3)(react@18.3.1))
       storybook-addon-tag-badges:
         specifier: ^4.0.0
         version: 4.1.2(storybook@10.6.10(@types/react@19.3.3)(react@18.3.1))
@@ -398,7 +398,7 @@ importers:
         version: 4.1.12(@vitest/browser-playwright@4.1.12)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@4.1.12)
       '@vitest/browser-playwright':
         specifier: ^4.1.11
-        version: 4.1.12(@vitest/browser@4.1.12)(@vitest/coverage-v8@4.1.12)(playwright@1.65.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@4.1.12)
+        version: 4.1.12(@vitest/browser@4.1.12)(@vitest/coverage-v8@4.1.12)(playwright@1.66.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@4.1.12)
       '@vitest/coverage-v8':
         specifier: ^4.1.11
         version: 4.1.12(@vitest/browser-playwright@4.1.12)(@vitest/browser@4.1.12)(vitest@4.1.12)
@@ -427,8 +427,8 @@ importers:
         specifier: ^10.5.10
         version: 10.6.10(@types/react@19.3.3)(react@18.3.1)
       storybook-addon-code-editor:
-        specifier: ^6.2.0
-        version: 6.2.0(@types/react@19.3.3)(react@18.3.1)(storybook@10.6.10(@types/react@19.3.3)(react@18.3.1))
+        specifier: ^7.0.0
+        version: 7.0.0(@types/react@19.3.3)(react@18.3.1)(storybook@10.6.10(@types/react@19.3.3)(react@18.3.1))
       storybook-addon-tag-badges:
         specifier: ^4.0.0
         version: 4.1.2(storybook@10.6.10(@types/react@19.3.3)(react@18.3.1))
@@ -488,7 +488,7 @@ importers:
         version: 4.1.12(@vitest/browser-playwright@4.1.12)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@4.1.12)
       '@vitest/browser-playwright':
         specifier: ^4.1.11
-        version: 4.1.12(@vitest/browser@4.1.12)(@vitest/coverage-v8@4.1.12)(playwright@1.65.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@4.1.12)
+        version: 4.1.12(@vitest/browser@4.1.12)(@vitest/coverage-v8@4.1.12)(playwright@1.66.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@4.1.12)
       '@vitest/coverage-v8':
         specifier: ^4.1.11
         version: 4.1.12(@vitest/browser-playwright@4.1.12)(@vitest/browser@4.1.12)(vitest@4.1.12)
@@ -511,8 +511,8 @@ importers:
         specifier: ^10.5.10
         version: 10.6.10(@types/react@19.3.3)(react@18.3.1)
       storybook-addon-code-editor:
-        specifier: ^6.2.0
-        version: 6.2.0(@types/react@19.3.3)(react@18.3.1)(storybook@10.6.10(@types/react@19.3.3)(react@18.3.1))
+        specifier: ^7.0.0
+        version: 7.0.0(@types/react@19.3.3)(react@18.3.1)(storybook@10.6.10(@types/react@19.3.3)(react@18.3.1))
       storybook-addon-tag-badges:
         specifier: ^4.0.0
         version: 4.1.2(storybook@10.6.10(@types/react@19.3.3)(react@18.3.1))
@@ -2965,6 +2965,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -3710,13 +3711,13 @@ packages:
     resolution: {integrity: sha512-xhcb4yHu9sM/G7foGzoLtXYcC0zHEaOXXjRKhGup0fw78Nf2Tkiapv4EQyMzrbcmQPsllAI7DbFY2UT7PlI9Pg==}
     hasBin: true
 
-  playwright-core@1.65.2:
-    resolution: {integrity: sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==}
+  playwright-core@1.66.0:
+    resolution: {integrity: sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==}
     engines: {node: '>=20'}
     hasBin: true
 
-  playwright@1.65.2:
-    resolution: {integrity: sha512-Bfg9lfUnqknFzjWrvz2GMckl656TWYwDHiR+T8MQK1V+Sp1D+ODuxpcsnMQ31BYH+LBiKs6kXRMInesqO8F41w==}
+  playwright@1.66.0:
+    resolution: {integrity: sha512-GG19jftmeefQi14e+ovv4xQP+ZSZubqV7ZMcszvP27vE9Ke2SX/RlwmToHvq+IWCTZnidHuEWgdG3j8tqgwTfg==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -3973,12 +3974,12 @@ packages:
   std-env@4.3.0:
     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
 
-  storybook-addon-code-editor@6.2.0:
-    resolution: {integrity: sha512-dHbDqc+vfGig2amh/4XoAiGBxUr26wj1uVwpYv35RyjlDP/w+Maa5INHCkH9Y1sattHTBx6wfG5PGVuYOgg3RA==}
+  storybook-addon-code-editor@7.0.0:
+    resolution: {integrity: sha512-A0EjCO+HGjTPBYBu43j7ZGXC+qlNNgEpGgaux118ZtagYXMxqFgSdZz5fLVzt9IkoB3cNSq7XahW7YNVeqz4JQ==}
     peerDependencies:
       '@types/react': 17.x.x || 18.x.x || 19.x.x
       react: ^18.3.1
-      storybook: 10.x.x
+      storybook: ^11.0.0-0
     peerDependenciesMeta:
       '@types/react':
         optional: true
@@ -5803,7 +5804,7 @@ snapshots:
       '@repobuddy/test': 1.1.3(typescript@5.9.3)
       vitest: 4.1.12(@types/node@26.6.11)(@vitest/browser-playwright@4.1.12)(@vitest/browser@4.1.12)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
     optionalDependencies:
-      '@vitest/browser-playwright': 4.1.12(@vitest/browser@4.1.12)(@vitest/coverage-v8@4.1.12)(playwright@1.65.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@4.1.12)
+      '@vitest/browser-playwright': 4.1.12(@vitest/browser@4.1.12)(@vitest/coverage-v8@4.1.12)(playwright@1.66.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@4.1.12)
     transitivePeerDependencies:
       - '@vitest/browser'
       - '@vitest/coverage-v8'
@@ -5951,7 +5952,7 @@ snapshots:
       storybook: 10.6.10(@types/react@19.3.3)(react@18.3.1)
     optionalDependencies:
       '@vitest/browser': 4.1.12(@vitest/browser-playwright@4.1.12)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@4.1.12)
-      '@vitest/browser-playwright': 4.1.12(@vitest/browser@4.1.12)(@vitest/coverage-v8@4.1.12)(playwright@1.65.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@4.1.12)
+      '@vitest/browser-playwright': 4.1.12(@vitest/browser@4.1.12)(@vitest/coverage-v8@4.1.12)(playwright@1.66.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@4.1.12)
       vitest: 4.1.12(@types/node@26.6.11)(@vitest/browser-playwright@4.1.12)(@vitest/browser@4.1.12)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@vitest/coverage-v8'
@@ -6219,11 +6220,11 @@ snapshots:
 
   '@ungap/structured-clone@1.4.0': {}
 
-  '@vitest/browser-playwright@4.1.12(@vitest/browser@4.1.12)(@vitest/coverage-v8@4.1.12)(playwright@1.65.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@4.1.12)':
+  '@vitest/browser-playwright@4.1.12(@vitest/browser@4.1.12)(@vitest/coverage-v8@4.1.12)(playwright@1.66.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@4.1.12)':
     dependencies:
       '@vitest/browser': 4.1.12(@vitest/browser-playwright@4.1.12)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@4.1.12)
       '@vitest/mocker': 4.1.12(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
-      playwright: 1.65.2
+      playwright: 1.66.0
       tinyrainbow: 3.2.1
       vitest: 4.1.12(@types/node@26.6.11)(@vitest/browser-playwright@4.1.12)(@vitest/browser@4.1.12)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
     transitivePeerDependencies:
@@ -7463,11 +7464,11 @@ snapshots:
     dependencies:
       pngjs: 7.0.0
 
-  playwright-core@1.65.2: {}
+  playwright-core@1.66.0: {}
 
-  playwright@1.65.2:
+  playwright@1.66.0:
     dependencies:
-      playwright-core: 1.65.2
+      playwright-core: 1.66.0
 
   pngjs@7.0.0: {}
 
@@ -7776,7 +7777,7 @@ snapshots:
 
   std-env@4.3.0: {}
 
-  storybook-addon-code-editor@6.2.0(@types/react@19.3.3)(react@18.3.1)(storybook@10.6.10(@types/react@19.3.3)(react@18.3.1)):
+  storybook-addon-code-editor@7.0.0(@types/react@19.3.3)(react@18.3.1)(storybook@10.6.10(@types/react@19.3.3)(react@18.3.1)):
     dependencies:
       '@babel/standalone': 7.29.17
       monaco-editor: 0.52.2
@@ -8121,7 +8122,7 @@ snapshots:
       type-plus: 8.0.1(typescript@5.9.3)
       vitest: 4.1.12(@types/node@26.6.11)(@vitest/browser-playwright@4.1.12)(@vitest/browser@4.1.12)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
     optionalDependencies:
-      '@vitest/browser-playwright': 4.1.12(@vitest/browser@4.1.12)(@vitest/coverage-v8@4.1.12)(playwright@1.65.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@4.1.12)
+      '@vitest/browser-playwright': 4.1.12(@vitest/browser@4.1.12)(@vitest/coverage-v8@4.1.12)(playwright@1.66.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@4.1.12)
     transitivePeerDependencies:
       - '@vitest/coverage-v8'
       - babel-plugin-macros
@@ -8151,7 +8152,7 @@ snapshots:
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@types/node': 26.6.11
-      '@vitest/browser-playwright': 4.1.12(@vitest/browser@4.1.12)(@vitest/coverage-v8@4.1.12)(playwright@1.65.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@4.1.12)
+      '@vitest/browser-playwright': 4.1.12(@vitest/browser@4.1.12)(@vitest/coverage-v8@4.1.12)(playwright@1.66.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@4.1.12)
       '@vitest/coverage-v8': 4.1.12(@vitest/browser-playwright@4.1.12)(@vitest/browser@4.1.12)(vitest@4.1.12)
     transitivePeerDependencies:
       - '@vitest/browser'
