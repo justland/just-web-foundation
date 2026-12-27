@@ -15,6 +15,7 @@
 			"outputs": ["dist", "esm", ".editor", "tokens.css", "*.tsbuildinfo"]
 		},
 		"build-doc": {
+			"env": ["SITE_BASE"],
 			"dependsOn": ["^build"],
 			"outputs": ["docs", "storybook-static"]
 		},
