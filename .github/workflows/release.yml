@@ -10,6 +10,13 @@ permissions:
 jobs:
   code:
     uses: justland/.github/.github/workflows/pnpm-verify.yml@main
+    with:
+      # No macOS: its runners are often unavailable, and nothing here behaves differently on it.
+      os: '["ubuntu-latest", "windows-latest"]'
+      command: verify:node
+      # The browser tests do not depend on the operating system, so they run once, on Ubuntu.
+      # This job runs the Node tests too: the coverage thresholds cover both.
+      browser-command: verify:browser
 
   # Secretless: GITHUB_TOKEN for the version PR, npm trusted publishing (OIDC) to
   # publish. No CI_GITHUB_TOKEN or NPM_TOKEN, so nothing to rotate or silently expire.
