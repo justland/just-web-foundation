@@ -7,4 +7,9 @@ on:
 
 jobs:
   code:
-    uses: justland/.github/.github/workflows/pnpm-verify.yml@main
+    uses: justland/.github/.github/workflows/pnpm-verify.yml@feat/pnpm-verify-browser-job
+    with:
+      command: verify:node
+      # The browser tests do not depend on the operating system, so they run once, on Ubuntu.
+      # This job runs the Node tests too: the coverage thresholds cover both.
+      browser-command: verify:browser

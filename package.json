@@ -23,6 +23,8 @@
 		"typecheck": "tsc",
 		"types": "pnpm --filter ./libs/types",
 		"verify": "turbo run build check knip typecheck cov",
+		"verify:browser": "turbo run build cov",
+		"verify:node": "turbo run build check knip typecheck && vitest run --project '*(node)'",
 		"version": "changeset version && node scripts/update-version-tags.mjs",
 		"w": "vitest",
 		"website": "pnpm --filter ./apps/website"
