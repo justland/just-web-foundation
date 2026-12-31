@@ -38,7 +38,7 @@
 		"w": "vitest"
 	},
 	"devDependencies": {
-		"@repobuddy/storybook": "^2.33.4",
+		"@repobuddy/storybook": "^3.0.0",
 		"@repobuddy/vitest": "^3.0.0",
 		"@storybook-community/storybook-dark-mode": "^8.0.0",
 		"@storybook/addon-docs": "^10.5.10",
